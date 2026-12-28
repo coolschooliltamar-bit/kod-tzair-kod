@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}ניהול שיעורים{% endblock %}
+{% block content %}
+<div class="page-head"><h1>📚 שיעורים</h1><a class="btn btn-primary" href="{{ url_for('lesson_edit') }}">➕ שיעור חדש</a></div>
+<div class="card">
+  <table class="table">
+    <thead><tr><th>#</th><th>שיעור</th><th>XP</th><th>פתרו</th><th></th></tr></thead>
+    <tbody>
+    {% for l in lessons %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ l.emoji }} <a href="{{ url_for('lesson', lesson_id=l.id) }}">{{ l.title }}</a></td>
+        <td>{{ l.xp }}</td><td>{{ l.done }}</td>
+        <td class="row-actions">
+          {% for d, s in [('up','▲'),('down','▼')] %}
+          <form method="post" action="{{ url_for('lesson_move', lesson_id=l.id, direction=d) }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="btn btn-ghost btn-sm" title="הזזה">{{ s }}</button></form>
+          {% endfor %}
+          <a class="btn btn-sm" href="{{ url_for('lesson_edit', lesson_id=l.id) }}">✏️ עריכה</a>
+          <form method="post" action="{{ url_for('lesson_delete', lesson_id=l.id) }}" data-confirm="למחוק את השיעור „{{ l.title }}”?"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="btn btn-ghost btn-sm">🗑</button></form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

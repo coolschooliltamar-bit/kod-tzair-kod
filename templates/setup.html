@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}הפעלה ראשונה{% endblock %}
+{% block main_class %}auth-wrap{% endblock %}
+{% block content %}
+<div class="auth-card pop-in">
+  <div class="mascot"><div class="snake">🛠️</div></div>
+  <h1>הפעלה <span class="grad">ראשונה</span></h1>
+  <p class="muted">קובעים סיסמה לחשבון המנהל <code dir="ltr">{{ admin }}</code>. הדף הזה זמין פעם אחת בלבד.</p>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label>סיסמה<input name="password" type="password" dir="ltr" autocomplete="new-password" required minlength="6"></label>
+    <label>שוב את הסיסמה<input name="password2" type="password" dir="ltr" autocomplete="new-password" required minlength="6"></label>
+    <button class="btn btn-primary btn-big">שמירה</button>
+  </form>
+</div>
+{% endblock %}

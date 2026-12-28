@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}עריכת שיעור{% endblock %}
+{% block content %}
+<a href="{{ url_for('lessons_manage') }}" class="btn btn-ghost btn-sm">→ לכל השיעורים</a>
+<div class="card pop-in">
+  <h1>{{ '✏️ עריכת שיעור' if l and l.id else '➕ שיעור חדש' }}</h1>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <div class="form-row">
+      <label class="grow">כותרת<input name="title" value="{{ l.title if l }}" required></label>
+      <label style="max-width:110px">אימוג׳י<input name="emoji" value="{{ l.emoji if l else '🐍' }}"></label>
+      <label style="max-width:110px">XP<input name="xp" type="number" min="10" max="500" value="{{ l.xp if l else 50 }}"></label>
+    </div>
+    <label>הסבר (אפשר `קוד`, **מודגש**, רשימות עם "- " ובלוקים של ```)<textarea name="content" rows="10" required>{{ l.content if l }}</textarea></label>
+    <label>קוד דוגמה<textarea name="example_code" rows="5" dir="ltr" class="mono">{{ l.example_code if l }}</textarea></label>
+    <label>האתגר<textarea name="challenge" rows="3">{{ l.challenge if l }}</textarea></label>
+    <div class="grid-2">
+      <label>קוד התחלתי לאתגר<textarea name="starter_code" rows="5" dir="ltr" class="mono">{{ l.starter_code if l }}</textarea></label>
+      <label>פלט צפוי (ריק = כל הרצה מוצלחת עוברת)<textarea name="expected_output" rows="5" dir="ltr" class="mono">{{ l.expected_output if l }}</textarea></label>
+    </div>
+    <label>רמז<textarea name="hint" rows="2" dir="ltr" class="mono">{{ l.hint if l }}</textarea></label>
+    <button class="btn btn-primary btn-big">💾 שמירה</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ l.title }}{% endblock %}
+{% block main_class %}container wide{% endblock %}
+{% block content %}
+<div class="lesson-head pop-in">
+  <a href="{{ url_for('lesson_map') }}" class="btn btn-ghost btn-sm">→ למפה</a>
+  <div class="lesson-progress"><span>שיעור {{ num }} / {{ total }}</span>
+    <div class="mini-bar"><div style="width: {{ (num * 100 / total)|int }}%"></div></div></div>
+  {% if l.completed_at %}<span class="badge badge-done">✓ הושלם</span>{% endif %}
+</div>
+
+<div class="lesson-grid">
+  <article class="card lesson-card slide-in">
+    <h1><span class="title-emoji">{{ l.emoji }}</span> {{ l.title }}</h1>
+    <div class="prose">{{ l.content|lesson_md }}</div>
+    {% if l.example_code %}
+      <h3>🔬 נסו את הדוגמה</h3>
+      {% with ed_id='ex', code=l.example_code, expected=none, lesson_id=none %}{% include "_editor.html" %}{% endwith %}
+    {% endif %}
+  </article>
+
+  <aside class="challenge-col slide-in" style="animation-delay:.1s">
+    <div class="card challenge">
+      <div class="challenge-tag">🏅 אתגר · +{{ l.xp }} XP</div>
+      <div class="prose">{{ l.challenge|lesson_md }}</div>
+      {% if l.expected_output %}
+        <details class="expected"><summary>מה צריך לצאת בפלט?</summary><pre dir="ltr">{{ l.expected_output }}</pre></details>
+      {% endif %}
+      {% if l.hint %}<details class="hint"><summary>💡 רמז</summary><pre dir="ltr">{{ l.hint }}</pre></details>{% endif %}
+    </div>
+    {% with ed_id='ch', code=(saved if saved is not none else l.starter_code), expected=l.expected_output, lesson_id=l.id %}{% include "_editor.html" %}{% endwith %}
+    <div class="result" id="result" hidden></div>
+    {% if nxt %}
+      <a id="next-btn" class="btn btn-primary btn-big {{ '' if l.completed_at or me.role != 'kid' else 'hidden' }}" href="{{ url_for('lesson', lesson_id=nxt.id) }}">לשיעור הבא: {{ nxt.emoji }} {{ nxt.title }} ←</a>
+    {% else %}
+      <a id="next-btn" class="btn btn-primary btn-big {{ '' if l.completed_at else 'hidden' }}" href="{{ url_for('lesson_map') }}">🏁 סיימת את כל השיעורים! למפה</a>
+    {% endif %}
+  </aside>
+</div>
+<div id="confetti" aria-hidden="true"></div>
+{% endblock %}
+{% block scripts %}
+<script>window.KOD = { completeUrl: "{{ url_for('complete', lesson_id=l.id) }}", starter: {{ l.starter_code|tojson }}, example: {{ l.example_code|tojson }} };</script>
+<script src="{{ url_for('static', filename='runner.js') }}"></script>
+{% endblock %}

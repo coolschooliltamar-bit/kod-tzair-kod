@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ kid.display_name }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('kids') }}" class="btn btn-ghost btn-sm">→ לכל התלמידים</a>
+<section class="hero compact pop-in">
+  <div class="kid-head">
+    <span class="avatar xl">{{ kid.display_name[:1] }}</span>
+    <div>
+      <h1>{{ kid.display_name }}</h1>
+      <p class="muted"><span dir="ltr" class="mono">{{ kid.username }}</span> · {% if kid.group_name %}קבוצת <b>{{ kid.group_name }}</b>{% else %}לא משובץ/ת לקבוצה{% endif %}</p>
+      <p>רמה {{ level.num }} – {{ level.emoji }} {{ level.name }} · <b>{{ xp }} XP</b> · {{ done }}/{{ lessons|length }} שיעורים</p>
+    </div>
+  </div>
+</section>
+<div class="grid-2">
+  <div class="card">
+    <h2>📚 התקדמות בשיעורים</h2>
+    {% for l in lessons %}
+      <details class="lesson-row {{ 'done' if l.completed_at }}">
+        <summary><span>{{ '✅' if l.completed_at else '⬜' }}</span> {{ l.emoji }} {{ l.title }}
+          <span class="muted small">{{ l.completed_at or '' }}</span></summary>
+        {% if codes.get(l.id) %}<pre class="code-block" dir="ltr">{{ codes[l.id] }}</pre>{% endif %}
+      </details>
+    {% endfor %}
+  </div>
+  <div class="stack">
+    <div class="card">
+      <h2>🔑 איפוס סיסמה</h2>
+      <form method="post" action="{{ url_for('kid_password', kid_id=kid.id) }}" class="form-row">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <label>סיסמה חדשה<input name="password" dir="ltr" required minlength="4"></label>
+        <button class="btn btn-primary">עדכון</button>
+      </form>
+    </div>
+    {% if me.role == 'admin' %}<div class="card"><h2>👥 קבוצה</h2><a class="btn" href="{{ url_for('groups') }}">שיבוץ בדף הקבוצות ←</a></div>{% endif %}
+    <div class="card danger-zone">
+      <h2>⚠️ מחיקת חשבון</h2>
+      <form method="post" action="{{ url_for('kid_delete', kid_id=kid.id) }}" data-confirm="למחוק את {{ kid.display_name }} וכל ההתקדמות?">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <button class="btn btn-danger">מחיקה</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

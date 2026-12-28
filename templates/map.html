@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}המסע שלי{% endblock %}
+{% block content %}
+<section class="hero pop-in">
+  <div>
+    <h1>היי {{ me.display_name }}! 👋</h1>
+    {% if my_stats %}
+      <p class="lead">את/ה ברמה <b>{{ my_stats.level.num }}</b> – {{ my_stats.level.emoji }} {{ my_stats.level.name }}
+      {% if group %}· קבוצת <b>{{ group.name }}</b>{% endif %}</p>
+      <div class="level-bar"><div style="width: {{ my_stats.level.pct }}%"></div></div>
+      <p class="muted small">
+        {% if my_stats.level.next %}עוד {{ my_stats.level.next - my_stats.xp }} XP לרמה הבאה{% else %}הגעת לרמה הכי גבוהה! 🏆{% endif %}
+        · {{ my_stats.done }} מתוך {{ items|length }} שיעורים
+      </p>
+    {% else %}
+      <p class="lead">זו התצוגה שהתלמידים רואים. כמורה/מנהל כל השיעורים פתוחים לך.</p>
+    {% endif %}
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="orbit"><span>🐍</span><span>⭐</span><span>💻</span><span>🚀</span></div>
+  </div>
+</section>
+
+<section class="path">
+  {% for it in items %}
+  {% set l = it.l %}
+  <div class="path-step {{ 'done' if it.done }} {{ 'current' if it.current }} {{ 'locked' if not it.unlocked }}" style="--i: {{ loop.index0 }}">
+    {% if it.unlocked %}<a href="{{ url_for('lesson', lesson_id=l.id) }}" class="node">{% else %}<div class="node">{% endif %}
+      <span class="node-emoji">{% if not it.unlocked %}🔒{% else %}{{ l.emoji }}{% endif %}</span>
+      {% if it.done %}<span class="check">✓</span>{% endif %}
+    {% if it.unlocked %}</a>{% else %}</div>{% endif %}
+    <div class="step-info">
+      <div class="step-num">שיעור {{ loop.index }}</div>
+      <div class="step-title">{{ l.title }}</div>
+      <div class="step-xp">+{{ l.xp }} XP</div>
+      {% if it.current %}<a class="btn btn-primary btn-sm" href="{{ url_for('lesson', lesson_id=l.id) }}">התחל ▶</a>{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+  {% if not items %}<p class="muted center">עוד אין שיעורים.</p>{% endif %}
+</section>
+{% endblock %}

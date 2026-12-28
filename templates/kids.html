@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}תלמידים{% endblock %}
+{% block content %}
+<div class="page-head"><h1>🧒 תלמידים</h1><span class="muted">{{ kids|length }} תלמידים</span></div>
+<details class="card add-card" {% if not kids %}open{% endif %}>
+  <summary class="btn btn-primary">➕ תלמיד/ה חדש/ה</summary>
+  <form method="post" class="form-row">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label>שם לתצוגה<input name="display_name" required placeholder="למשל: נועה כהן"></label>
+    <label>שם משתמש (אנגלית)<input name="username" dir="ltr" required pattern="[A-Za-z0-9_.\-]{3,30}" placeholder="noa"></label>
+    <label>סיסמה<input name="password" dir="ltr" required minlength="4"></label>
+    <button class="btn btn-primary">יצירה</button>
+  </form>
+  {% if me.role != 'admin' %}<p class="muted small">שיבוץ לקבוצה נעשה על ידי המנהל.</p>{% endif %}
+</details>
+<div class="card">
+  <input class="search" placeholder="🔍 חיפוש תלמיד…" oninput="filterRows(this.value)">
+  <table class="table">
+    <thead><tr><th>תלמיד/ה</th><th>שם משתמש</th><th>קבוצה</th><th>התקדמות</th><th>XP</th><th>פעילות אחרונה</th></tr></thead>
+    <tbody>
+    {% for k in kids %}
+      <tr data-name="{{ k.display_name }} {{ k.username }}" onclick="location.href='{{ url_for('kid_detail', kid_id=k.id) }}'" class="clickable">
+        <td><span class="avatar sm">{{ k.display_name[:1] }}</span> {{ k.display_name }}</td>
+        <td dir="ltr" class="mono">{{ k.username }}</td>
+        <td>{% if k.group_name %}<span class="badge">{{ k.group_name }}</span>{% else %}<span class="muted small">ללא</span>{% endif %}</td>
+        <td><div class="mini-bar"><div style="width: {{ (k.done * 100 / total)|int if total else 0 }}%"></div></div><span class="small muted">{{ k.done }}/{{ total }}</span></td>
+        <td><b>{{ k.xp }}</b></td>
+        <td class="small muted">{{ k.last_seen or '—' }}</td>
+      </tr>
+    {% else %}<tr><td colspan="6" class="muted center">עוד אין תלמידים</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+function filterRows(q){ q=q.toLowerCase(); document.querySelectorAll('tr[data-name]').forEach(r=>r.hidden=!r.dataset.name.toLowerCase().includes(q)); }
+</script>{% endblock %}

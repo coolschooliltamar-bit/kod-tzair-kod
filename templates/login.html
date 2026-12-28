@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}התחברות{% endblock %}
+{% block main_class %}auth-wrap{% endblock %}
+{% block content %}
+<div class="auth-card pop-in">
+  <div class="mascot" aria-hidden="true">
+    <div class="snake">🐍</div>
+    <div class="bubble" dir="ltr">print("hi!")</div>
+  </div>
+  <h1>קוד <span class="grad">צעיר</span></h1>
+  <p class="muted">לומדים פייתון, משחקים ובונים דברים מגניבים</p>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label>שם משתמש<input name="username" dir="ltr" autocomplete="username" autofocus required></label>
+    <label>סיסמה<input name="password" type="password" dir="ltr" autocomplete="current-password" required></label>
+    <button class="btn btn-primary btn-big">יאללה, נכנסים 🚀</button>
+  </form>
+  <p class="muted small">אין לך משתמש? בקשו מהמורה שלכם.</p>
+</div>
+{% endblock %}

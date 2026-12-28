@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}מגרש משחקים{% endblock %}
+{% block content %}
+<section class="hero compact pop-in">
+  <div>
+    <h1>🧪 מגרש המשחקים</h1>
+    <p class="lead">כאן אפשר לכתוב כל קוד שרוצים – בלי אתגרים, בלי לחץ. נסו, שברו, תקנו!</p>
+  </div>
+</section>
+<div class="chips">
+  <button class="chip" data-snippet="turtle">🎨 ציור כוכבים</button>
+  <button class="chip" data-snippet="guess">🎯 משחק ניחושים</button>
+  <button class="chip" data-snippet="table">✖️ לוח הכפל</button>
+  <button class="chip" data-snippet="story">📖 סיפור מטורף</button>
+</div>
+{% with ed_id='pg', code='print("שלום מהמגרש! 🐍")\n', expected=none, lesson_id=none %}{% include "_editor.html" %}{% endwith %}
+{% endblock %}
+{% block scripts %}
+<script>window.KOD = { starter: 'print("שלום מהמגרש! 🐍")\n', playground: true };</script>
+<script src="{{ url_for('static', filename='runner.js') }}"></script>
+{% endblock %}

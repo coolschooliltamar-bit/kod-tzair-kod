@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}קבוצות{% endblock %}
+{% block content %}
+<div class="page-head"><h1>👥 קבוצות</h1>
+  {% if me.role != 'admin' %}<span class="badge">צפייה בלבד – רק המנהל משבץ לקבוצות</span>{% endif %}</div>
+{% if me.role == 'admin' %}
+<div class="card">
+  <form method="post" class="form-row">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="create">
+    <label>קבוצה חדשה<input name="name" required placeholder="למשל: כיתה ה׳ – יום שלישי"></label>
+    <button class="btn btn-primary">➕ יצירה</button>
+  </form>
+</div>
+{% endif %}
+<div class="cards-grid">
+  {% for gr in groups %}
+  <div class="card group-card" style="--h: {{ (loop.index0 * 67) % 360 }}">
+    <div class="group-top"><h3>{{ gr.name }}</h3><span class="badge">{{ gr.n }} ילדים</span></div>
+    <ul class="kid-chips">{% for k in kids if k.group_id == gr.id %}<li>{{ k.display_name }}</li>{% else %}<li class="muted">ריקה</li>{% endfor %}</ul>
+    {% if me.role == 'admin' %}
+    <form method="post" data-confirm="למחוק את הקבוצה {{ gr.name }}?">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="delete"><input type="hidden" name="group_id" value="{{ gr.id }}">
+      <button class="btn btn-ghost btn-sm">🗑 מחיקה</button>
+    </form>
+    {% endif %}
+  </div>
+  {% else %}<p class="muted">עוד אין קבוצות.</p>{% endfor %}
+</div>
+
+<div class="card">
+  <h2>{% if me.role == 'admin' %}🧩 שיבוץ ילדים{% else %}🧩 מי בכל קבוצה{% endif %}</h2>
+  <table class="table">
+    <thead><tr><th>תלמיד/ה</th><th>קבוצה</th></tr></thead>
+    <tbody>
+    {% for k in kids %}
+      <tr><td><span class="avatar sm">{{ k.display_name[:1] }}</span> {{ k.display_name }} <span class="mono muted small" dir="ltr">{{ k.username }}</span></td>
+        <td>
+        {% if me.role == 'admin' %}
+          <form method="post" class="inline-form">
+            <input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="assign"><input type="hidden" name="kid_id" value="{{ k.id }}">
+            <select name="group_id" onchange="this.form.submit()">
+              <option value="">— ללא קבוצה —</option>
+              {% for gr in groups %}<option value="{{ gr.id }}" {{ 'selected' if k.group_id == gr.id }}>{{ gr.name }}</option>{% endfor %}
+            </select>
+            <noscript><button class="btn btn-sm">שמירה</button></noscript>
+          </form>
+        {% else %}{{ k.group_name or '—' }}{% endif %}
+        </td></tr>
+    {% else %}<tr><td colspan="2" class="muted center">עוד אין תלמידים</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

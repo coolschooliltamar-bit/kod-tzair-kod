@@ -1,0 +1,21 @@
+{# עורך קוד + פלט. משתנים: ed_id, code, expected (אופציונלי), lesson_id (אופציונלי) #}
+<div class="ide" id="{{ ed_id }}" data-lesson="{{ lesson_id or '' }}" {% if expected is not none %}data-expected="{{ expected }}"{% endif %}>
+  <div class="ide-bar">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span class="ide-title" dir="ltr">main.py</span>
+    <span class="ide-actions">
+      <button type="button" class="btn btn-ghost btn-sm" data-act="reset" title="חזרה לקוד ההתחלתי">↺ איפוס</button>
+      <button type="button" class="btn btn-run" data-act="run" disabled>
+        <span class="run-label">⏳ טוען פייתון…</span>
+      </button>
+    </span>
+  </div>
+  <div class="ide-body">
+    <div class="gutter" aria-hidden="true"></div>
+    <textarea class="code" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off">{{ code }}</textarea>
+  </div>
+  <div class="ide-out">
+    <div class="out-head"><span>🖥️ פלט</span><span class="muted small">Ctrl+Enter להרצה</span></div>
+    <pre class="output" dir="ltr"></pre>
+  </div>
+</div>
