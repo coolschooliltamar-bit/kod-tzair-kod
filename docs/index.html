@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>קוד צעיר · לומדים פייתון</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header class="topbar" id="topbar" hidden>
+    <a class="brand" href="#/map"><span class="brand-logo">🐍</span><span>קוד <b>צעיר</b></span></a>
+    <nav class="nav">
+      <a href="#/map" data-nav="map">🗺️ המסע שלי</a>
+      <a href="#/play" data-nav="play">🧪 מגרש משחקים</a>
+    </nav>
+    <div class="me">
+      <div class="xp-pill"><span class="lvl-emoji" id="lvl-emoji"></span><span><b id="xp-num">0</b> XP</span></div>
+      <details class="me-menu">
+        <summary><span class="avatar" id="me-avatar"></span><span class="me-name" id="me-name"></span></summary>
+        <div class="me-dropdown">
+          <a href="#/">🔄 החלפת שחקן</a>
+        </div>
+      </details>
+    </div>
+  </header>
+  <main id="app" class="container"></main>
+  <div id="confetti" aria-hidden="true"></div>
+  <script src="lessons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
